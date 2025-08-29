@@ -6,3 +6,4 @@ torch          # or torch-cpu if you don’t have GPU
 sentence-transformers
 pydantic[email]
 email-validator
+hf_xet
