@@ -1,15 +1,76 @@
+import json
+import re
+
+from requests import Session
 from app.core import ollama_client
+from app.crud import assessment as crud
 
-async def generate_ai_summary(subject_results, answers):
-    prompt = f"""
-    Analyze these results:
-    Subject Results: {subject_results}
-    Answers: {answers}
-
-    Provide a psychological insight summary with strengths, improvement areas, and reframing suggestions.
+def extract_json_block(text: str) -> str:
     """
-    response = await ollama_client.call_ollama(prompt)
-    return response
+    Extracts the JSON content from a markdown-wrapped code block like ```json ... ```.
+    If no code block is found, returns the raw text.
+    """
+    match = re.search(r"```json\s*([\s\S]+?)```", text)
+    if match:
+        return match.group(1).strip()
+    return text.strip()
+
+async def generate_ai_summary(assessment_id: int, db: Session):
+    context = await crud.get_assessment_context(db, assessment_id)
+
+    prompt = f"""
+    You are an expert educational psychologist.
+
+    Analyze the student's psychological assessment across themes and modules. Provide:
+    - A concise **summary** of their strengths and improvement areas.
+    - 2-3 specific, actionable **recommendations**.
+
+    Output valid raw JSON only. Do NOT use markdown formatting or explanations.
+
+    Format:
+    {{
+      "summary": "...",
+      "recommendations": [
+        "Recommendation 1",
+        "Recommendation 2"
+      ]
+    }}
+
+    Assessment Data:
+    {json.dumps(context)}
+    """
+
+    print("AI Prompt:", prompt)
+    raw_response = await ollama_client.call_ollama(prompt)
+    cleaned_response = extract_json_block(raw_response)
+    return cleaned_response
+
+
+
+# async def generate_ai_summary(answers, subject_results):
+#     prompt = f"""
+# You are an expert educational psychologist.
+
+# Analyze the student's subject results and return a pure JSON response in this exact structure — no extra text, no markdown, no explanation:
+
+# {{
+#   "summary": "Summary goes here",
+#   "recommendations": [
+#     "Recommendation 1",
+#     "Recommendation 2"
+#   ]
+# }}
+
+# Data:
+# Subject Results: {subject_results}
+
+# Make sure the JSON is valid and directly parsable.
+# """
+
+#     print("AI Prompt:", prompt)
+#     response = await ollama_client.call_ollama(prompt)
+#     return response
+
 
 async def generate_summary(assessment_id: int, subject_results):
     """

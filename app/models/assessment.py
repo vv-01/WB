@@ -29,6 +29,7 @@ class Answer(Base):
     created_at = Column(TIMESTAMP, server_default=func.now())
 
     assessment = relationship("Assessment", back_populates="answers")
+    question = relationship("Question", back_populates="answers")
 
 
 class SubjectResult(Base):
@@ -42,3 +43,4 @@ class SubjectResult(Base):
     created_at = Column(TIMESTAMP, server_default=func.now())
 
     assessment = relationship("Assessment", back_populates="subject_results")
+    subject_area = relationship("SubjectArea", back_populates="subject_results")

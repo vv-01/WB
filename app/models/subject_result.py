@@ -1,4 +1,5 @@
 from sqlalchemy import Column, BigInteger, Numeric, TIMESTAMP, ForeignKey, func
+from sqlalchemy.orm import relationship
 from app.core.database import Base
 
 class SubjectResult(Base):
@@ -10,3 +11,7 @@ class SubjectResult(Base):
     raw_score = Column(Numeric(5, 2))
     normalized_score = Column(Numeric(5, 2))
     created_at = Column(TIMESTAMP, server_default=func.now())
+
+    # ✅ Correct relationships:
+    subject_area = relationship("SubjectArea", back_populates="subject_results")
+    assessment = relationship("Assessment", back_populates="subject_results")

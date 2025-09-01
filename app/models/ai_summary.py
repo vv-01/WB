@@ -8,6 +8,7 @@ class AiSummary(Base):
     assessment_id = Column(BigInteger, ForeignKey("assessments.assessment_id", ondelete="CASCADE"))
     summary = Column(Text, nullable=False)
     recommendations = Column(Text)
+    other = Column(Text)  # New field to store additional info
     model_used = Column(Text, default="ollama-llama3.1")
     created_at = Column(TIMESTAMP, server_default=func.now())
     version = Column(Numeric, default=1)

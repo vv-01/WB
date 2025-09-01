@@ -15,3 +15,4 @@ class Question(Base):
     created_at = Column(TIMESTAMP(timezone=True), server_default=func.now())
 
     subject_area = relationship("SubjectArea", back_populates="questions")
+    answers = relationship("Answer", back_populates="question")

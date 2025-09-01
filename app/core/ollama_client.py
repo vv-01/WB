@@ -7,8 +7,9 @@ from app.core.config import settings
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/api/generate")
 
 async def call_ollama(prompt, model="llama3.1"):
+    timeout = httpx.Timeout(60.0)
     payload = {"model": model, "prompt": prompt, "stream": True}
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(timeout=timeout) as client:
         async with client.stream("POST", OLLAMA_BASE_URL, json=payload) as response:
             response.raise_for_status()
             full_text = ""

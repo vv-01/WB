@@ -13,3 +13,4 @@ class SubjectArea(Base):
 
     theme = relationship("Theme", back_populates="subject_areas")
     questions = relationship("Question", back_populates="subject_area", cascade="all, delete-orphan")
+    subject_results = relationship("SubjectResult", back_populates="subject_area")
