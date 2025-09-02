@@ -1,9 +1,50 @@
+from sqlalchemy import case
 from sqlalchemy.orm import Session
+from app.models.assessment import Assessment
+from app.models.result import Result
 from app.models.theme import Theme
 from app.schemas.theme import ThemeCreate, ThemeUpdate
 
-def get_themes(db: Session, skip: int = 0, limit: int = 100):
-    return db.query(Theme).offset(skip).limit(limit).all()
+# def get_themes(db: Session, skip: int = 0, limit: int = 100):
+#     return db.query(Theme).offset(skip).limit(limit).all()
+
+def get_themes(db: Session, user_id: int, skip: int = 0, limit: int = 100):
+    # Subquery to get theme_id and assessment status for this user
+    subq = (
+        db.query(
+            Result.theme_id,
+            Assessment.status.label("assessment_status")
+        )
+        .join(Assessment, Result.assessment_id == Assessment.assessment_id)
+        .filter(Assessment.user_id == user_id)
+        .subquery()
+    )
+
+    # Map assessment status to output status string
+    status_case = case(
+    (subq.c.assessment_status == 'completed', 'done'),
+    (subq.c.assessment_status == 'in_progress', 'start'),
+    (subq.c.assessment_status == 'abandoned', 'unavailable'),
+    else_='start'
+)
+
+    # Query themes with status (left join on subquery)
+    query = (
+        db.query(
+            Theme.theme_id.label('id'),
+            Theme.theme_name.label('title'),
+            Theme.description,
+            status_case.label('status')
+        )
+        .outerjoin(subq, Theme.theme_id == subq.c.theme_id)
+        .order_by(Theme.theme_id.asc())
+        .offset(skip)
+        .limit(limit)
+    )
+
+    results = query.all()
+    # Convert SQLAlchemy Row objects to dicts for JSON serialization
+    return [dict(r._mapping) for r in results]
 
 def get_theme(db: Session, theme_id: int):
     return db.query(Theme).filter(Theme.theme_id == theme_id).first()

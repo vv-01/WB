@@ -21,6 +21,13 @@ class Answer(AnswerBase):
     class Config:
         orm_mode = True
 
+class AnswerItem(BaseModel):
+    question_id: int
+    response_value: int
+
+class BulkAnswerCreate(BaseModel):
+    assessment_id: int
+    answers: List[AnswerItem]
 
 class SubjectResultBase(BaseModel):
     subject_id: int
@@ -43,6 +50,7 @@ class SubjectResult(SubjectResultBase):
 
 class AssessmentBase(BaseModel):
     user_id: int
+    theme_id: int
     status: Optional[str] = "in_progress"
 
 
@@ -61,3 +69,17 @@ class Assessment(AssessmentBase):
 
     class Config:
         orm_mode = True
+
+class QuestionOut(BaseModel):
+    id: int
+    text: str
+
+class SubjectAreaOut(BaseModel):
+    id: int
+    title: str
+    responseKinds: List[str]
+    questions: List[QuestionOut]
+
+class AssessmentResponse(BaseModel):
+    assessment_id: int
+    subject_areas: List[SubjectAreaOut]

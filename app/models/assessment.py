@@ -1,4 +1,4 @@
-from sqlalchemy import Column, BigInteger, ForeignKey, Integer, Text, TIMESTAMP, Numeric
+from sqlalchemy import Column, BigInteger, DateTime, ForeignKey, Integer, Text, TIMESTAMP, Numeric
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 from app.core.database import Base
@@ -9,6 +9,7 @@ class Assessment(Base):
 
     assessment_id = Column(BigInteger, primary_key=True, index=True)
     user_id = Column(BigInteger, ForeignKey("users.user_id", ondelete="CASCADE"))
+    theme_id = Column(BigInteger, ForeignKey("themes.theme_id", ondelete="CASCADE"))
     started_at = Column(TIMESTAMP, server_default=func.now())
     completed_at = Column(TIMESTAMP, nullable=True)
     status = Column(Text, default="in_progress")
@@ -44,3 +45,14 @@ class SubjectResult(Base):
 
     assessment = relationship("Assessment", back_populates="subject_results")
     subject_area = relationship("SubjectArea", back_populates="subject_results")
+
+
+class SubjectAssessmentAnalysisModel(Base):
+    __tablename__ = "subject_assessment_analysis"
+
+    analysis_id = Column(BigInteger, primary_key=True)
+    assessment_id = Column(BigInteger, ForeignKey("assessments.assessment_id"))
+    subject_id = Column(Text)  # Stored as text per your schema
+    summary = Column(Text)
+    recommendations = Column(Text)
+    created_at = Column(DateTime, default=func.now())

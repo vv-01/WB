@@ -21,8 +21,8 @@ def create_theme(theme: ThemeCreate, db: Session = Depends(get_db)):
     return crud_theme.create_theme(db, theme)
 
 @router.get("/", response_model=List[ThemeResponse])
-def list_themes(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
-    return crud_theme.get_themes(db, skip=skip, limit=limit)
+def list_themes(skip: int = 0, limit: int = 100, db: Session = Depends(get_db), user_id: int = 1):
+    return crud_theme.get_themes(db, skip=skip, limit=limit, user_id=user_id)
 
 @router.get("/{theme_id}", response_model=ThemeResponse)
 def get_theme(theme_id: int, db: Session = Depends(get_db)):

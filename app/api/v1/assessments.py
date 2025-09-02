@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from typing import List
-from app.schemas.assessment import Answer, Assessment, AssessmentCreate, AnswerCreate, SubjectResult, SubjectResultCreate
+from app.schemas.assessment import Answer, Assessment, AssessmentCreate, AnswerCreate, AssessmentResponse, BulkAnswerCreate, SubjectResult, SubjectResultCreate
 from app.core.database import SessionLocal
 from app.crud import assessment as crud
 
@@ -15,7 +15,7 @@ def get_db():
         db.close()
 
 
-@router.post("/", response_model=Assessment)
+@router.post("/", response_model=AssessmentResponse)
 def create_assessment(assessment: AssessmentCreate, db: Session = Depends(get_db)):
     return crud.create_assessment(db, assessment)
 
@@ -30,9 +30,18 @@ def list_assessments(skip: int = 0, limit: int = 100, db: Session = Depends(get_
     return crud.list_assessments(db, skip, limit)
 
 
-@router.post("/{assessment_id}/answers", response_model=Answer)
-def add_answer(assessment_id: int, answer: AnswerCreate, db: Session = Depends(get_db)):
-    return crud.create_answer(db, answer, assessment_id)
+# @router.post("/{assessment_id}/answers", response_model=Answer)
+# def add_answer(assessment_id: int, answer: AnswerCreate, db: Session = Depends(get_db)):
+#     return crud.create_answer(db, answer, assessment_id)
+
+@router.post("/answers")
+async def submit_bulk_answers(
+    bulk_answers: BulkAnswerCreate,
+    db: Session = Depends(get_db)
+):
+    results = await crud.create_bulk_answers(db, bulk_answers)
+    return results
+
 
 
 @router.post("/{assessment_id}/subject-results", response_model=SubjectResult)
