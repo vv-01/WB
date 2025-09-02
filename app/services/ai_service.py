@@ -21,7 +21,7 @@ async def generate_ai_summary(assessment_id: int, db: Session):
     prompt = f"""
     You are an expert educational psychologist.
 
-    Analyze the student's psychological assessment across themes and modules. Provide:
+    Analyze the user's psychological assessment across themes and modules. Provide:
     - A concise **summary** of their strengths and improvement areas.
     - 2-3 specific, actionable **recommendations**.
 

@@ -1,9 +1,25 @@
 from fastapi import FastAPI
 from app.api.v1 import auth, users, themes, questions, assessments, results, ai, subject_area
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Assessment AI Platform", version="1.0")
+app = FastAPI(title="Assessment AI Platform - Well_Being", version="2.0")
 
+origins = [
+    "*"     # your production frontend URL
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,          # or ["*"] for development (not safe in prod)
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # include routers
+@app.get("/")
+def read_root():
+    return {"message": "Welcome Home"}
+
 app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
 app.include_router(users.router, prefix="/api/v1/users", tags=["users"])
 app.include_router(themes.router, prefix="/api/v1/themes", tags=["themes"])
