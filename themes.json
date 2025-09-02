@@ -1,0 +1,30 @@
+{
+  "paths": [
+    {
+      "id": 1,
+      "title": "Motivation & Energy (Burnout Prevention)",
+      "description": "Sentiment scoring from free‑text - Burnout risk model (trend‑based) - Personalized nudge timing based on patterns."
+    },
+    {
+      "id": 2,
+      "title": "Confidence & Imposter Syndrome (Psychological Safety)",
+      "description": "Emotion detection (imposter cues, negative self‑talk) - Confidence trend visualization and alerts."
+    },
+    {
+      "id": 3,
+      "title": "Performance & Results (Execution Engine)",
+      "description": "Goal → micro‑actions breakdown - Distraction clustering & recommendations - Progress & execution velocity metrics."
+    },
+    {
+      "id": 4,
+      "title": "Mindset (Culture & Fulfilment)",
+      "description": "Growth mindset language detection - Positivity mapping & fulfilment trends."
+    }
+  ],
+  "colorCodes": {
+    "start": "#5664f5",
+    "done": "#4cd964",
+    "unavailable": "#c2c2c2",
+    "unknown": "#c2c2c2"
+  }
+}

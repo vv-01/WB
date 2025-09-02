@@ -1,0 +1,43 @@
+{
+  "survey": [
+    {
+      "id": 1,
+      "title": "Energy Dynamics (Givers vs. Drainers)",
+      "responseKinds": [
+        "Strongly Agree",
+        "Agree",
+        "Neutral",
+        "Disagree",
+        "Strongly Disagree"
+      ],
+      "questions": [
+        "How aware are you of the people, tasks, or environments that drain your energy?",
+        "How consistently do you engage with energy-giving activities during your day?"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Conscious Self-Talk & Language",
+      "responseKinds": ["Agree", "Neutral", "Disagree"],
+      "questions": [
+        "How often is your inner dialogue supportive and encouraging?",
+        "To what extent are you intentional with the language you use when speaking about yourself?"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Energising Routines & Habits",
+      "responseKinds": [
+        "Strongly Agree",
+        "Agree",
+        "Neutral",
+        "Disagree",
+        "Strongly Disagree"
+      ],
+      "questions": [
+        "How energised do you feel by your current morning or daily routine?",
+        "How regularly do you engage in habits that uplift your physical or mental energy?"
+      ]
+    }
+  ]
+}

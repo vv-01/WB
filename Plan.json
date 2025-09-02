@@ -1,0 +1,19 @@
+{
+  "plans": [
+    {
+      "id": 1,
+      "title": "Individual Plans",
+      "description": "For self paced users seeking growth without live coaching; includes assessments, learning materials, and self-guided activites."
+    },
+    {
+      "id": 2,
+      "title": "Business/Team Plans",
+      "description": "Access for entire teams with basic group reporting on assessment results, cohort-based development, and group sessions."
+    },
+    {
+      "id": 3,
+      "title": "Enterprise Plan",
+      "description": "Tailored for larger companies, includes custom development path, access to live group coaching, and usage analytics."
+    }
+  ]
+}

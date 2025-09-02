@@ -1,0 +1,34 @@
+{
+  "subject_areas": [
+    {
+      "id": 1,
+      "theme_id": 1,
+      "name": "Energy Dynamics (Givers vs. Drainers)",
+      "description": "Identify what energizes and depletes you to better manage your daily energy flow."
+    },
+    {
+      "id": 2,
+      "theme_id": 1,
+      "name": "Conscious Self-Talk & Language",
+      "description": "Rewire internal dialogue to fuel motivation and uplift your mindset."
+    },
+    {
+      "id": 3,
+      "theme_id": 1,
+      "name": "Energising Routines & Habits",
+      "description": "Build daily rituals that naturally generate energy and momentum."
+    },
+    {
+      "id": 4,
+      "theme_id": 2,
+      "name": "Confidence Pulse Check",
+      "description": "Assess where your confidence stands and where it needs nurturing."
+    },
+    {
+      "id": 5,
+      "theme_id": 2,
+      "name": "Inner Critic → Inner Coach (Reframing)",
+      "description": "Transform self-doubt into self-support through cognitive reframing."
+    }
+  ]
+}

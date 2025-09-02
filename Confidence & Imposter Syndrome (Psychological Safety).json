@@ -1,0 +1,34 @@
+{
+  "survey": [
+    {
+      "id": 1,
+      "title": "Confidence Pulse Check",
+      "responseKinds": [
+        "Strongly Agree",
+        "Agree",
+        "Neutral",
+        "Disagree",
+        "Strongly Disagree"
+      ],
+      "questions": [
+        "How often do you step into situations that stretch your comfort zone?",
+        "How confident do you currently feel in your ability to handle key challenges?"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Inner Critic → Inner Coach (Reframing)",
+      "responseKinds": [
+        "Strongly Agree",
+        "Agree",
+        "Neutral",
+        "Disagree",
+        "Strongly Disagree"
+      ],
+      "questions": [
+        "How often do you notice and challenge negative self-talk?",
+        "How skilled are you at turning self-doubt into constructive self-coaching?"
+      ]
+    }
+  ]
+}
