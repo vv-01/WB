@@ -1,0 +1,69 @@
+{
+  "survey": [
+    {
+      "id": 1,
+      "title": "Wellbeing & Energy",
+      "responseKinds": [
+        "Strongly Agree",
+        "Agree",
+        "Neutral",
+        "Disagree",
+        "Strongly Disagree"
+      ],
+      "questions": [
+        {
+          "id": 1,
+          "text": "Do you feel like you have a good balance between work and life?"
+        },
+        {
+          "id": 2,
+          "text": "How often do you feel stretched too thin, stressed, or just plain exhausted?"
+        },
+        {
+          "id": 3,
+          "text": "Are you the person people turn to when they need encouragement or advice?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Confidence & Self-Belief",
+      "responseKinds": ["Agree", "Neutral", "Disagree"],
+      "questions": [
+        {
+          "id": 4,
+          "text": "When you have an idea, do you speak up or second-guess yourself?"
+        },
+        {
+          "id": 5,
+          "text": "Do you believe your success is down to your skills and effort?"
+        },
+        {
+          "id": 6,
+          "text": "When challenges arise, do you believe in yourself to figure them out?"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Motivation & Focus",
+      "responseKinds": [
+        "Strongly Agree",
+        "Agree",
+        "Neutral",
+        "Disagree",
+        "Strongly Disagree"
+      ],
+      "questions": [
+        {
+          "id": 7,
+          "text": "Do you feel alive and excited about your work?"
+        },
+        {
+          "id": 8,
+          "text": "How often do you take the initiative and go after what you want?"
+        }
+      ]
+    }
+  ]
+}

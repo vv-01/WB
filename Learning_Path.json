@@ -1,0 +1,32 @@
+{
+  "paths": [
+    {
+      "id": 1,
+      "title": "Strength survey",
+      "description": "Let's uncover your powers. This survey will help us find your strengths.",
+      "status": "Done"
+    },
+    {
+      "id": 2,
+      "title": "Self paced learning",
+      "description": "Tools to identify strengths, challenges, and development areas (eg., confidence, imposter syndrome, motivation, fulfillment/meaning).",
+      "status": "Start"
+    },
+    {
+      "id": 3,
+      "title": "Cohort based learning",
+      "description": "For teams looking to improve communication, leadership, and collaboration."
+    },
+    {
+      "id": 4,
+      "title": "Leadership coaching at scale",
+      "description": "For executives, HR leaders, and organisations looking to drive performance, culture, and retention."
+    }
+  ],
+  "colorCodes": {
+    "start": "#5664f5",
+    "done": "#4cd964",
+    "unavailable": "#c2c2c2",
+    "unknown": "#c2c2c2"
+  }
+}

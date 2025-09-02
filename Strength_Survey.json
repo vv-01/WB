@@ -1,0 +1,66 @@
+{
+  "survey": [
+    {
+      "id": 1,
+      "title": "Interpersonal Strengths",
+      "responseKinds": [
+        "Strongly Agree",
+        "Agree",
+        "Neutral",
+        "Disagree",
+        "Strongly Disagree"
+      ],
+      "questions": [
+        {
+          "id": 1,
+          "text": "When someone shares a problem with you, do they usually feel heard and supported afterward?"
+        },
+        {
+          "id": 2,
+          "text": "Do you enjoy collaborating with others to achieve shared goals?"
+        },
+        {
+          "id": 3,
+          "text": "Are you the person people turn to when they need encouragement or advice?"
+        },
+        {
+          "id": 4,
+          "text": "How often do you find ways to resolve conflicts between others?"
+        },
+        {
+          "id": 5,
+          "text": "Do you adjust your communication style to suit different people or situations?"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Cognitive Strengths",
+      "responseKinds": [
+        "Strongly Agree",
+        "Agree",
+        "Neutral",
+        "Disagree",
+        "Strongly Disagree"
+      ],
+      "questions": [
+        {
+          "id": 6,
+          "text": "Do you enjoy analyzing complex problems to find effective solutions?"
+        },
+        {
+          "id": 7,
+          "text": "Are you often recognized for thinking outside the box?"
+        },
+        {
+          "id": 8,
+          "text": "How often do you question assumptions or challenge the status quo?"
+        },
+        {
+          "id": 9,
+          "text": "Do you enjoy learning about new topics or acquiring new skills?"
+        }
+      ]
+    }
+  ]
+}
