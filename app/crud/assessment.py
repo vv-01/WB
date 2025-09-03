@@ -183,7 +183,7 @@ async def create_bulk_answers(db: Session, bulk_answers: BulkAnswerCreate):
     prompt = build_prompt(context)
 
     print("\n\nAI Prompt:", prompt)
-    ai_response = await ollama_client.call_ollama(prompt)
+    ai_response = await ollama_client.chat_ollama(prompt)
 
     print("\n\nRaw AI Response:", ai_response)
     parsed = parse_ai_response(ai_response)
@@ -208,7 +208,7 @@ async def create_bulk_answers(db: Session, bulk_answers: BulkAnswerCreate):
     subject_summaries = []
     for subject in context["themes"][0]["modules"]:  # all modules under a theme
         subject_prompt = build_subject_prompt(subject)
-        subject_ai_raw = await ollama_client.call_ollama(subject_prompt)
+        subject_ai_raw = await ollama_client.chat_ollama(subject_prompt)
         subject_ai = parse_ai_response(subject_ai_raw)
 
         subject_obj = db.query(SubjectAreaModel).filter_by(name=subject["name"]).first()
@@ -230,9 +230,18 @@ async def create_bulk_answers(db: Session, bulk_answers: BulkAnswerCreate):
 
     db.commit()
 
+     # ✅ 7. Mark assessment as completed (to reflect 'done' in get_themes)
+    assessment = db.query(AssessmentModel).filter_by(assessment_id=assessment_id).first()
+    status = ""
+    if assessment:
+        assessment.status = "completed"
+        status = assessment.status
+        db.commit()
+
     return {
         "assessment_summary": {
             "assessment_id": assessment_id,
+            "assessment_status": status,
             "summary": parsed["summary"],
             "recommendations": parsed["recommendations"],
             "model_used": "ollama-llama3.1",

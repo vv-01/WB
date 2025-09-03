@@ -1,6 +1,7 @@
 import json
 import httpx
 import os
+from langchain_ollama import ChatOllama
 import requests
 from app.core.config import settings
 
@@ -22,5 +23,13 @@ async def call_ollama(prompt, model="llama3.1"):
                     print("Streaming JSON decode error:", e)
             return full_text
 
+async def chat_ollama(prompt, model="llama3.1"):
+    llm = ChatOllama(model=model)
+    response = await llm.ainvoke(prompt)
+    return response.content
 
+async def call_ollama_streaming(prompt, model="llama3.1"):
+    llm = ChatOllama(model=model, stream=True)
 
+    async for chunk in llm.astream(prompt):
+        print(chunk.content, end="")  # Or yield/save as needed

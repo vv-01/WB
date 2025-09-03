@@ -1,4 +1,4 @@
-from sqlalchemy import case
+from sqlalchemy import case, func
 from sqlalchemy.orm import Session
 from app.models.assessment import Assessment
 from app.models.result import Result
@@ -10,22 +10,44 @@ from app.schemas.theme import ThemeCreate, ThemeUpdate
 
 def get_themes(db: Session, user_id: int, skip: int = 0, limit: int = 100):
     # Subquery to get theme_id and assessment status for this user
+    # subq = (
+    #     db.query(
+    #         Result.theme_id,
+    #         Assessment.status.label("assessment_status")
+    #     )
+    #     .join(Assessment, Result.assessment_id == Assessment.assessment_id)
+    #     .filter(Assessment.user_id == user_id)
+    #     .subquery()
+    # )
+
     subq = (
         db.query(
-            Result.theme_id,
-            Assessment.status.label("assessment_status")
+            Assessment.theme_id,
+            Assessment.status.label("assessment_status"),
+            func.row_number().over(
+                partition_by=Assessment.theme_id,
+                order_by=Assessment.started_at.desc()
+            ).label("rnk")
         )
-        .join(Assessment, Result.assessment_id == Assessment.assessment_id)
         .filter(Assessment.user_id == user_id)
+        .subquery()
+    )
+
+    latest_assessments = (
+        db.query(
+            subq.c.theme_id,
+            subq.c.assessment_status
+        )
+        .filter(subq.c.rnk == 1)
         .subquery()
     )
 
     # Map assessment status to output status string
     status_case = case(
-    (subq.c.assessment_status == 'completed', 'done'),
-    (subq.c.assessment_status == 'in_progress', 'start'),
-    (subq.c.assessment_status == 'abandoned', 'unavailable'),
-    else_='start'
+    (latest_assessments.c.assessment_status == 'completed', 'Done'),
+    (latest_assessments.c.assessment_status == 'in_progress', 'In-Progress'),
+    (latest_assessments.c.assessment_status == 'abandoned', 'Unavailable'),
+    else_='Start'
 )
 
     # Query themes with status (left join on subquery)
@@ -36,7 +58,7 @@ def get_themes(db: Session, user_id: int, skip: int = 0, limit: int = 100):
             Theme.description,
             status_case.label('status')
         )
-        .outerjoin(subq, Theme.theme_id == subq.c.theme_id)
+        .outerjoin(latest_assessments, Theme.theme_id == latest_assessments.c.theme_id)
         .order_by(Theme.theme_id.asc())
         .offset(skip)
         .limit(limit)

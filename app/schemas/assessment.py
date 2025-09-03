@@ -19,7 +19,7 @@ class Answer(AnswerBase):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class AnswerItem(BaseModel):
     question_id: int
@@ -45,7 +45,7 @@ class SubjectResult(SubjectResultBase):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class AssessmentBase(BaseModel):
@@ -68,7 +68,7 @@ class Assessment(AssessmentBase):
     subject_results: List[SubjectResult] = []
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class QuestionOut(BaseModel):
     id: int
