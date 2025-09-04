@@ -31,6 +31,13 @@ def get_subject_area(subject_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Subject area not found")
     return db_area
 
+@router.get("/theme/{theme_id}", response_model=List[SubjectAreaResponse])
+def get_subject_area_by_theme_id(theme_id: int, db: Session = Depends(get_db)):
+    db_area = crud_area.get_all_subject_area_by_theme_id(db, theme_id=theme_id)
+    if not db_area:
+        raise HTTPException(status_code=404, detail="Subject areas not found for theme ID: {theme_id}")
+    return db_area
+
 @router.put("/{subject_id}", response_model=SubjectAreaResponse)
 def update_subject_area(subject_id: int, subject_update: SubjectAreaUpdate, db: Session = Depends(get_db)):
     db_area = crud_area.update_subject_area(db, subject_id, subject_update)

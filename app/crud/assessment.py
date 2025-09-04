@@ -1,5 +1,4 @@
 import json
-import requests
 from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 from typing import List
@@ -25,17 +24,6 @@ RESPONSE_KIND_MAP = {
 }
 
 
-
-# def create_assessment(db: Session, assessment: AssessmentCreate):
-#     db_assessment = AssessmentModel(
-#         user_id=assessment.user_id,
-#         theme_id=assessment.theme_id,
-#         status=assessment.status
-#     )
-#     db.add(db_assessment)
-#     db.commit()
-#     db.refresh(db_assessment)
-#     return db_assessment
 
 def create_assessment(db: Session, assessment: AssessmentResponse):
     # 1. Create the assessment
@@ -98,26 +86,9 @@ def create_answer(db: Session, answer: AnswerCreate, assessment_id: int):
     db.refresh(db_answer)
     return db_answer
 
-# def create_bulk_answers(db: Session, bulk_answers: BulkAnswerCreate):
-#     db_answers = []
-
-#     for answer in bulk_answers.answers:
-#         db_answer = AnswerModel(
-#             assessment_id=bulk_answers.assessment_id,
-#             question_id=answer.question_id,
-#             response_value=answer.response_value,
-#             weight=1.0
-#         )
-#         db.add(db_answer)
-#         db_answers.append(db_answer)
-
-#     db.commit()
-
-#     for answer in db_answers:
-#         db.refresh(answer)
-
-#     return db_answers
-
+async def chat_with_bot(prompt: str) -> str:
+    response = await ollama_client.chat_ollama(prompt)
+    return response
 
 async def create_bulk_answers(db: Session, bulk_answers: BulkAnswerCreate):
     # 1. Store all answers
@@ -425,36 +396,6 @@ async def complete_assessment(db: Session, assessment_id: int):
 
     return results
 
-
-# def parse_ai_response(raw_response: str):
-#     try:
-#         parsed = json.loads(raw_response)
-#     except json.JSONDecodeError as e:
-#         print("❌ Failed to parse AI response:", e)
-#         print("Raw AI Response (trimmed):", raw_response[:500])
-#         return {
-#             "summary": raw_response,
-#             "recommendations": [],
-#             "other": []
-#         }
-
-#     summary = parsed.get("summary", "")
-#     recommendations = parsed.get("recommendations", [])
-#     other = []
-
-#     for key, value in parsed.items():
-#         if key not in {"summary", "recommendations"}:
-#             if isinstance(value, (list, dict)):
-#                 other.append(json.dumps({key: value}))
-#             else:
-#                 other.append(f"{key}: {value}")
-
-#     return {
-#         "summary": summary,
-#         "recommendations": recommendations,
-#         "other": other
-#     }
-
 def parse_ai_response(raw_response: str):
     try:
         parsed = json.loads(raw_response)
@@ -478,46 +419,6 @@ def parse_ai_response(raw_response: str):
         "recommendations": recommendations,
         "other": other
     }
-
-
-# async def get_assessment_context(db: Session, assessment_id: int):
-#     assessment = db.query(AssessmentModel).filter_by(assessment_id=assessment_id).first()
-    
-#     subject_results = (
-#         db.query(SubjectResultModel)
-#         .join(SubjectAreaModel)
-#         .join(ThemeModel)
-#         .filter(SubjectResultModel.assessment_id == assessment_id)
-#         .all()
-#     )
-
-#     context = defaultdict(lambda: {"theme_name": "", "modules": []})
-#     for result in subject_results:
-#         subject = result.subject_area
-#         theme = subject.theme
-#         answers = (
-#             db.query(AnswerModel)
-#             .join(QuestionModel, AnswerModel.question_id == QuestionModel.question_id)
-#             .filter(
-#                 QuestionModel.subject_id == subject.subject_id,
-#                 AnswerModel.assessment_id == assessment_id
-#             )
-#             .all()
-#         )
-
-#         context[theme.theme_id]["theme_name"] = theme.theme_name
-#         context[theme.theme_id]["modules"].append({
-#             "name": subject.name,
-#             "description": subject.description,
-#             "normalized_score": float(result.normalized_score),
-#             "answers": [a.response_value for a in answers]  # or response_text if exists
-#         })
-
-#     return {
-#         "assessment_id": assessment.assessment_id,
-#         "user_id": assessment.user_id,
-#         "themes": list(context.values())
-#     }
 
 async def get_assessment_context(db: Session, assessment_id: int) -> dict[str, Any]:
     assessment = db.query(AssessmentModel).filter_by(assessment_id=assessment_id).first()

@@ -8,6 +8,9 @@ def get_subject_areas(db: Session, skip: int = 0, limit: int = 100):
 def get_subject_area(db: Session, subject_id: int):
     return db.query(SubjectArea).filter(SubjectArea.subject_id == subject_id).first()
 
+def get_all_subject_area_by_theme_id(db: Session, theme_id: int):
+    return db.query(SubjectArea).filter(SubjectArea.theme_id == theme_id).all()
+
 def create_subject_area(db: Session, subject_area: SubjectAreaCreate):
     db_area = SubjectArea(
         name=subject_area.name,

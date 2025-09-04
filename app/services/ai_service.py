@@ -46,32 +46,6 @@ async def generate_ai_summary(assessment_id: int, db: Session):
     return cleaned_response
 
 
-
-# async def generate_ai_summary(answers, subject_results):
-#     prompt = f"""
-# You are an expert educational psychologist.
-
-# Analyze the student's subject results and return a pure JSON response in this exact structure — no extra text, no markdown, no explanation:
-
-# {{
-#   "summary": "Summary goes here",
-#   "recommendations": [
-#     "Recommendation 1",
-#     "Recommendation 2"
-#   ]
-# }}
-
-# Data:
-# Subject Results: {subject_results}
-
-# Make sure the JSON is valid and directly parsable.
-# """
-
-#     print("AI Prompt:", prompt)
-#     response = await ollama_client.call_ollama(prompt)
-#     return response
-
-
 async def generate_summary(assessment_id: int, subject_results):
     """
     Calls Ollama to generate a real summary from subject results.
@@ -81,23 +55,8 @@ async def generate_summary(assessment_id: int, subject_results):
         prompt += f"Subject {r.subject_id}: Raw Score={r.raw_score}, Normalized={r.normalized_score}\n"
     response = await ollama_client.call_ollama(prompt)
     return response
-    # try:
-    #     response = requests.post(
-    #         settings.OLLAMA_BASE_URL,
-    #         json={
-    #             "model": "llama2",   # or whichever model you’ve pulled
-    #             "prompt": prompt,
-    #             "stream": False
-    #         }
-    #     )
-    #     response.raise_for_status()
-    #     data = response.json()
-    #     return data.get("response", "No AI summary generated.")
-    # except Exception as e:
-    #     print(f"[AI ERROR] {e}")
-    #     return "AI summary generation failed."
 
-    # def generate_summary(assessment_id: int, subject_results):
+# def generate_summary(assessment_id: int, subject_results):
 #     """
 #     Stub function — later connect to Ollama/OpenAI.
 #     Currently just generates fake summary text.
@@ -106,3 +65,4 @@ async def generate_summary(assessment_id: int, subject_results):
 #     for r in subject_results:
 #         text += f"- Subject {r.subject_id}: normalized={r.normalized_score}\n"
 #     return text
+

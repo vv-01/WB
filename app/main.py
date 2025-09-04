@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.api.v1 import auth, users, themes, questions, assessments, results, ai, subject_area
+from app.api.v1 import auth, files, users, themes, questions, assessments, results, ai, subject_area
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Assessment AI Platform - Well_Being", version="2.0")
@@ -28,3 +28,4 @@ app.include_router(assessments.router, prefix="/api/v1/assessments", tags=["asse
 app.include_router(results.router, prefix="/api/v1/results", tags=["results"])
 app.include_router(ai.router, prefix="/api/v1/ai", tags=["ai"])
 app.include_router(subject_area.router, prefix="/api/v1/subject-area", tags=["subject-area"])
+app.include_router(files.router, prefix="/api/v1/files", tags=["files"])

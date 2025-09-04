@@ -62,3 +62,8 @@ Thumbs.db
 *.pid
 instance/
 .webassets-cache
+
+uploads/
+.uploads/
+db/
+.db/
