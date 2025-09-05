@@ -71,6 +71,9 @@ def get_themes(db: Session, user_id: int, skip: int = 0, limit: int = 100):
 def get_theme(db: Session, theme_id: int):
     return db.query(Theme).filter(Theme.theme_id == theme_id).first()
 
+def get_theme_list(db: Session):
+    return  db.query(Theme).all()
+
 def create_theme(db: Session, theme: ThemeCreate):
     db_theme = Theme(theme_name=theme.theme_name, description=theme.description)
     db.add(db_theme)

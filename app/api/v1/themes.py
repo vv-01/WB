@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List
 
 from app.core.database import SessionLocal
-from app.schemas.theme import ThemeCreate, ThemeUpdate, ThemeResponse
+from app.schemas.theme import ThemeCreate, ThemeResponseGetAll, ThemeUpdate, ThemeResponse
 from app.crud import theme as crud_theme
 
 router = APIRouter()
@@ -23,6 +23,10 @@ def create_theme(theme: ThemeCreate, db: Session = Depends(get_db)):
 @router.get("/", response_model=List[ThemeResponse])
 def list_themes(skip: int = 0, limit: int = 100, db: Session = Depends(get_db), user_id: int = 1):
     return crud_theme.get_themes(db, skip=skip, limit=limit, user_id=user_id)
+
+@router.get("/all", response_model=List[ThemeResponseGetAll])
+def list_all_themes(db: Session = Depends(get_db)):
+    return crud_theme.get_theme_list(db)
 
 # @router.get("/{theme_id}", response_model=ThemeResponse)
 # def get_theme(theme_id: int, db: Session = Depends(get_db)):

@@ -19,3 +19,11 @@ class ThemeResponse(ThemeBase):
 
     class Config:
         from_attributes = True
+
+class ThemeResponseGetAll(BaseModel):
+    theme_id: int
+    theme_name: str
+    description: str
+
+    class Config:
+        from_attributes = True
