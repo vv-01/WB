@@ -16,3 +16,4 @@ class Question(Base):
 
     subject_area = relationship("SubjectArea", back_populates="questions")
     answers = relationship("Answer", back_populates="question")
+    trait_inferences = relationship("LatentTraitInference", back_populates="question")

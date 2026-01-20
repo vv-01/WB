@@ -1,0 +1,31 @@
+﻿Index,Question,Type
+Q1,"When someone shares a problem with you, do they usually feel heard and supported afterward?",INTERPERSONAL 
+Q2,Do you enjoy collaborating with others to achieve shared goals?,INTERPERSONAL 
+Q3,Are you the person people turn to when they need encouragement or advice?,INTERPERSONAL 
+Q4,How often do you find ways to resolve conflicts between others?,INTERPERSONAL 
+Q5,Do you adjust your communication style to suit different people or situations?,INTERPERSONAL 
+Q6,Do you enjoy analysing complex problems to find effective solutions?,COGNITIVE 
+Q7,Are you often recognised for thinking outside the box?,COGNITIVE 
+Q8,How often do you question assumptions or challenge the status quo?,COGNITIVE 
+Q9,Do you enjoy learning about new topics or acquiring new skills?,COGNITIVE 
+Q10,"When faced with uncertainty, do you approach it with curiosity and openness?",COGNITIVE 
+Q11,Do you naturally take charge in group situations?,LEADERSHIP 
+Q12,"Are you confident in making tough decisions, even when the outcome is uncertain?",LEADERSHIP 
+Q13,Do you consistently inspire others to follow a shared vision or goal?,LEADERSHIP 
+Q14,How often do you mentor or coach others to develop their potential?,LEADERSHIP 
+Q15,Do you excel at setting and communicating long-term objectives?,LEADERSHIP 
+Q16,"When faced with setbacks, do you quickly bounce back and adapt?",EMOTIONAL 
+Q17,Are you aware of your emotions and how they influence your behaviour?,EMOTIONAL 
+Q18,Do you remain calm and composed under pressure?,EMOTIONAL 
+Q19,How often do you take time to reflect on your thoughts and feelings?,EMOTIONAL 
+Q20,"Do you naturally find ways to stay positive, even in challenging situations?",EMOTIONAL 
+Q21,Are you someone who consistently meets deadlines and commitments?,IMPLEMENTING
+Q22,Do you enjoy creating and following structured plans to achieve goals?,IMPLEMENTING
+Q23,How often do you ensure that details are correct and tasks are completed thoroughly?,IMPLEMENTING
+Q24,Do you naturally prioritise tasks and manage time effectively?,IMPLEMENTING
+Q25,"Are you recognised for turning ideas into practical, actionable steps?",IMPLEMENTING
+Q26,Do you enjoy imagining what the future could look like and planning for it?,VISIONARY 
+Q27,Are you flexible and adaptable when plans change unexpectedly?,VISIONARY 
+Q28,How often do you proactively seek opportunities for improvement or innovation?,VISIONARY 
+Q29,Do you thrive in environments where experimentation and creativity are encouraged?,VISIONARY 
+Q30,Are you comfortable navigating ambiguous or rapidly changing situations?,VISIONARY 

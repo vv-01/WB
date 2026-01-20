@@ -25,8 +25,7 @@ class Answer(Base):
     answer_id = Column(BigInteger, primary_key=True, index=True)
     assessment_id = Column(BigInteger, ForeignKey("assessments.assessment_id", ondelete="CASCADE"))
     question_id = Column(BigInteger, ForeignKey("questions.question_id"))
-    response_value = Column(Integer, nullable=False)
-    weight = Column(Numeric(5, 2), nullable=True)
+    response = Column(Integer, nullable=False)
     created_at = Column(TIMESTAMP, server_default=func.now())
 
     assessment = relationship("Assessment", back_populates="answers")

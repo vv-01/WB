@@ -1,0 +1,26 @@
+﻿Index,SubType,Type,In flow,Out of flow,Likes,Dislikes,Challenges,Brought alive by
+1,The Listener,INTERPERSONAL ,"Deep presence, people feel understood",Over-absorbing others’ emotions,"Meaningful conversations, trust","Superficiality, being rushed","Emotional fatigue, boundaries","Safe spaces, 1:1s, reflection"
+2,The Connector,INTERPERSONAL ,"Builds bridges, creates belonging",Over-networking without depth,"Collaboration, shared wins","Silos, isolation",Saying no,"Cross-team work, community building"
+3,The Encourager,INTERPERSONAL ,"Lifts others, boosts confidence",Neglects own needs,"Growth, appreciation",Cynicism,Self-validation,"Coaching, feedback-rich cultures"
+4,The Common Ground Finder,INTERPERSONAL ,"Resolves tension, restores balance",Avoids necessary conflict,"Calm, fairness","Hostility, politics",Speaking hard truths,"Mediation, values-led teams"
+5,The Adaptive Communicator,INTERPERSONAL ,"Reads the room, lands messages well","Over-adjusting, losing own voice","Diversity, nuance",Rigid scripts,Authentic consistency,"Change, varied audiences"
+6,The Problem Solver,COGNITIVE ,Breaks complexity into clarity,Over-fixating on problems,"Puzzles, challenges",Chaos without purpose,Letting go,Ambiguous problems
+7,The Creative Thinker,COGNITIVE ,"Original ideas, fresh angles",Idea overload,"Freedom, experimentation",Micromanagement,Execution follow-through,"White space, ideation"
+8,The Challenger,COGNITIVE ,Questions assumptions constructively,Perceived as disruptive,"Debate, truth",Groupthink,Timing and tone,"Strategy, innovation"
+9,The Learner,COGNITIVE ,"Curious, expanding capability",Collecting knowledge without application,"Growth, mastery",Stagnation,Focus,"New domains, stretch roles"
+10,The Explorer,COGNITIVE ,"Open to uncertainty, opportunity-focused",Restlessness,Discovery,Over-certainty,Commitment,"Change, unknowns"
+11,The Initiator,LEADERSHIP ,"Steps up, creates momentum",Taking on too much,Action,Indecision,Delegation,Early-stage moments
+12,The Decider,LEADERSHIP ,Makes clear calls under pressure,Over-controlling,Clarity,Endless debate,Inclusivity,High-stakes situations
+13,The Vision Carrier,LEADERSHIP ,Inspires belief in a future,Disconnect from reality,Purpose,Short-termism,Translation into action,Big-picture strategy
+14,The People Progressor,LEADERSHIP ,Grows others’ potential,Over-investing in unwilling people,Progress,Wasted talent,Letting people struggle,Mentorship roles
+15,The Navigator,LEADERSHIP ,Sets direction and milestones,Rigidity,Long-term thinking,Drift,Adaptability,Roadmapping
+16,The Resilient One,EMOTIONAL ,"Recovers fast, learns forward",Suppressing emotion,Momentum,Victimhood,Asking for help,"Change, recovery phases"
+17,The Self-Aware,EMOTIONAL ,"Conscious choices, emotional intelligence",Over-analysis,Insight,Emotional blindness,Self-judgement,"Reflection, feedback"
+18,The Calm Anchor,EMOTIONAL ,Steady presence in storms,Emotional distance,Stability,Panic,Expressing urgency,Pressure moments
+19,The Reflector,EMOTIONAL ,Learns deeply from experience,Rumination,Meaning-making,Constant noise,Speed,Pause points
+20,The Optimiser,EMOTIONAL ,"Finds hope, lifts energy",Toxic positivity,Possibility,Defeatism,Sitting with pain,Turnarounds
+21,The Finisher,IMPLEMENTING,"Reliable, delivers",Perfectionism,Completion,Loose ends,Flexibility,Deadlines
+22,The Architect,IMPLEMENTING,Builds structure and systems,Over-planning,Order,Chaos,Speed,Scaling work
+23,The Detail Guardian,IMPLEMENTING,"Precision, quality",Micromanaging,Accuracy,Sloppiness,Big-picture thinking,Quality-critical work
+24,The Prioritiser,IMPLEMENTING,"Focused, effective",Over-optimisation,Clarity,Overload,Emotional trade-offs,High-volume environments
+25,The Vision Shaper,VISIONARY ,"Thrives in ambiguity, innovation",Frustration with routine,Possibility,Fixed paths,Follow-through,Future-facing work

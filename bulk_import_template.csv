@@ -1,0 +1,33 @@
+# Combined Bulk Import Template
+# This CSV contains Superpowers, Questions, and Latent Trait Inference in one file
+# 
+# SECTION 1: SUPERPOWERS (required header row)
+# SuperpowerID,SubType,Type,InFlow,OutOfFlow,Likes,Dislikes,Challenges,BroughtAliveBy
+# 
+# SECTION 2: QUESTIONS (required header row)
+# After the questions header, add your questions with weights for each superpower
+# QuestionID,Question,Type,The Listener,The Connector,The Organizer,The Visionary,The Implementer,The Learner,The Connector,The Problem Solver,The Mentor,The Advocate
+#
+# NOTE: Superpower column names in QUESTIONS section must EXACTLY match SubType values from SUPERPOWERS section
+
+[SUPERPOWERS]
+SuperpowerID,SubType,Type,InFlow,OutOfFlow,Likes,Dislikes,Challenges,BroughtAliveBy
+1,The Listener,INTERPERSONAL,"Deep presence, people feel understood","Over-absorbing others' emotions","Meaningful conversations, trust","Superficiality, being rushed","Emotional fatigue, boundaries","Safe spaces, 1:1s, reflection"
+2,The Connector,INTERPERSONAL,"Builds bridges, creates belonging","Over-networking without depth","Collaboration, shared wins","Silos, isolation","Saying no","Cross-team work, community building"
+3,The Organizer,COGNITIVE,"Structures chaos, creates systems","Rigidity, over-planning","Clarity, efficiency","Ambiguity, disorder","Perfectionism, control","Clear processes, order, measurable outcomes"
+4,The Visionary,COGNITIVE,"Sees possibilities, inspires futures","Unrealistic expectations, pie in the sky","Big picture thinking, innovation","Limitations, status quo","Managing details, execution","Strategic planning, innovation sessions"
+5,The Implementer,IMPLEMENTING,"Turns ideas into reality, executes","Burnout from over-delivery, scope creep","Making things happen, results","Delays, incomplete work","Delegation, pacing","Delivery milestones, completion"
+6,The Learner,COGNITIVE,"Curious, grows constantly, asks questions","Analysis paralysis, over-learning","Knowledge, growth, discovery","Stagnation, repetition","Imposter syndrome, unknown unknowns","Learning opportunities, exploration"
+
+[QUESTIONS]
+QuestionID,Question,Type,The Listener,The Connector,The Organizer,The Visionary,The Implementer,The Learner
+Q1,"When someone shares a problem with you, do they usually feel heard and supported afterward?",INTERPERSONAL,0.4,0.15,0.05,0.0,0.05,0.1
+Q2,Do you enjoy collaborating with others to achieve shared goals?,INTERPERSONAL,0.25,0.5,0.2,0.1,0.3,0.15
+Q3,Are you the person people turn to when they need encouragement or advice?,INTERPERSONAL,0.45,0.35,0.1,0.15,0.1,0.1
+Q4,How often do you find ways to resolve conflicts between others?,INTERPERSONAL,0.35,0.4,0.25,0.1,0.15,0.05
+Q5,Do you adjust your communication style to suit different people or situations?,INTERPERSONAL,0.3,0.3,0.15,0.2,0.1,0.25
+Q6,Do you enjoy analysing complex problems to find effective solutions?,COGNITIVE,0.1,0.15,0.3,0.25,0.35,0.4
+Q7,How comfortable are you with strategic planning and long-term thinking?,COGNITIVE,0.05,0.2,0.35,0.45,0.2,0.25
+Q8,Do you often come up with creative or unconventional ideas?,COGNITIVE,0.1,0.15,0.1,0.4,0.1,0.35
+Q9,Can you turn complex ideas into actionable steps?,COGNITIVE,0.15,0.25,0.4,0.3,0.45,0.2
+Q10,How important is continuous learning to you?,COGNITIVE,0.1,0.1,0.2,0.25,0.15,0.5
